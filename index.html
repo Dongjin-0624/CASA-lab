@@ -6,7 +6,7 @@
     <title>CASA Lab.</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300&family=Noto+Serif+KR:wght@300;400;500&display=swap" rel="stylesheet">
     <style>
@@ -218,18 +218,20 @@
         /* 섹션 2: 텍스트 */
         .text-section {
             justify-content: center;
-            padding: 0 15%;
+            padding: 0 10%;
             text-align: center;
             background-color: var(--bg-color);
+            position: relative;
         }
 
         .text-section p {
-            font-size: 1.25rem; 
-            line-height: 2;
-            font-weight: 400;
-            max-width: 700px;
+            font-size: 3.5rem; /* 👈 글씨 크기 확대 (기존 1.25rem) */
+            line-height: 1.65; /* 👈 줄간격 축소 (기존 2) */
+            font-weight: 600;
+            max-width: 1600px; /* 글자 크기 확대에 맞춰 가로폭 소폭 확장 */
             margin: 0 auto;
             color: var(--text-color);
+            word-break: keep-all; /* 영문/한글이 어색하게 끊기지 않도록 단어 단위 줄바꿈 처리 */
         }
 
         /* 분할 레이아웃 */
@@ -241,14 +243,14 @@
         }
 
         .split-left {
-            flex: 4; 
-            padding: 8%;
+            flex: 4.5; /* 텍스트 공간을 더 넓게 확보 */
+            padding: 6% 5% 6% 6%;
             display: flex;
             align-items: center;
         }
 
         .split-right {
-            flex: 8; 
+            flex: 7; 
             position: relative;
             height: 100%;
         }
@@ -266,6 +268,7 @@
             opacity: 0;
             transform: translateX(-30px);
             transition: opacity 1.5s cubic-bezier(0.25, 1, 0.5, 1), transform 1.5s cubic-bezier(0.25, 1, 0.5, 1);
+            width: 100%;
         }
 
         .animate-text.visible {
@@ -273,19 +276,47 @@
             transform: translateX(0);
         }
 
-        .split-left h2 {
-            font-size: 2.2rem;
+        /* 이미지 스타일의 상단 인덱스 영역 */
+        .split-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            margin-bottom: 4vh;
+        }
+
+        .split-category {
+            font-size: 1.2rem;
             font-weight: 600;
-            margin-bottom: 25px;
-            letter-spacing: 0.5px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .split-number {
+            font-size: 1.6rem;
+            font-weight: 500;
+            opacity: 0.8;
+        }
+
+        /* 이미지 스타일의 거대 메인 타이틀 */
+        .split-left h2 {
+            font-size: 3.5rem;
+            font-weight: 600;
+            line-height: 1.2;
+            letter-spacing: -1.5px;
+            margin-bottom: 5vh;
+            word-break: keep-all;
         }
         
+        /* 이미지 스타일의 본문 패러그래프 */
         .split-left p {
-            font-size: 1.05rem;
-            line-height: 1.8;
+            font-size: 1.5rem;
+            line-height: 1.45;
             font-weight: 400;
             color: var(--text-color);
-            opacity: 0.85;
+            opacity: 0.9;
+            max-width: 100%;
+            word-break: keep-all;
         }
 
         /* 마지막 섹션: Contact */
@@ -362,7 +393,7 @@
         }
 
         #tab-news .tab-container {
-            max-width: 1000px; 
+            max-width: 1100px; 
         }
 
         .tab-header-title {
@@ -459,9 +490,19 @@
         .gallery-item.active-thumb { border-color: var(--text-color); transform: scale(0.95); }
         .gallery-item.active-thumb img { opacity: 1; }
 
+        @media (max-width: 1200px) {
+            .split-left h2 { font-size: 3.8rem; }
+            .split-left p { font-size: 1.4rem; }
+        }
+
         @media (max-width: 950px) {
             .news-layout-wrapper { flex-direction: column; }
             .news-gallery { grid-template-columns: repeat(4, 1fr); height: auto; overflow-y: visible; }
+            .text-section p { font-size: 1.6rem; } 
+            .split-section { flex-direction: column; }
+            .split-left { padding: 40px 30px; }
+            .split-left h2 { font-size: 3rem; }
+            .split-left p { font-size: 1.2rem; }
         }
 
 /* 로딩 화면 레이아웃 */
@@ -556,18 +597,25 @@
 
         <section class="text-section">
             <p class="animate-text">
-                We are dedicated to pioneering the next generation of robotics.<br><br>
-                By integrating compliant mechanisms with advanced materials,<br><br>
-                we create symbiotic systems that seamlessly interact with humans.<br><br>
-                Innovation driven by nature, engineered for the future.
+               We are collaborative engineers discovering natural mechanisms and developing innovative symbiotic systems from a mechanical perspective<span class="word-cursor-active">.</span>
             </p>
+            
+            <!-- 두 번째 섹션에 밑으로 가는 화살표 표시 추가 -->
+            <div class="scroll-down-wrapper" onclick="scrollToSection(2)">
+                <span class="scroll-down-arrow"></span>
+            </div>
         </section>
 
+        <!-- 메인페이지 3번째 섹션 -->
         <section class="split-section">
             <div class="split-left">
                 <div class="animate-text">
-                    <h2>Soft Robotics</h2>
-                    <p>Development of highly flexible and adaptable robotic structures inspired by biological organisms.</p>
+                    <div class="split-header">
+                        <span class="split-category">Compliant actuating system</span>
+                        <span class="split-number">01</span>
+                    </div>
+                    <h2>Compact, yet powerful<span class="word-cursor-active">.</span></h2> <!-- 👈 깜빡임 효과 적용 -->
+                    <p>Solving real-world engineering problems to make human life convenient and safe through a compact actuating system.</p>
                 </div>
             </div>
             <div class="split-right">
@@ -575,11 +623,16 @@
             </div>
         </section>
 
+        <!-- 메인페이지 4번째 섹션 -->
         <section class="split-section">
             <div class="split-left">
                 <div class="animate-text">
-                    <h2>Smart Actuators</h2>
-                    <p>Designing actuators utilizing smart materials that respond to environmental stimuli.</p>
+                    <div class="split-header">
+                        <span class="split-category">Bioinspired Robotics</span>
+                        <span class="split-number">02</span>
+                    </div>
+                    <h2>Beyond Imitation, Discovery<span class="word-cursor-active">.</span></h2> <!-- 👈 깜빡임 효과 적용 -->
+                    <p>Uncovering a novel biological mechanism through the lens of mechanical engineering.</p>
                 </div>
             </div>
             <div class="split-right">
@@ -587,11 +640,16 @@
             </div>
         </section>
 
+        <!-- 메인페이지 5번째 섹션 -->
         <section class="split-section">
             <div class="split-left">
                 <div class="animate-text">
-                    <h2>Symbiotic Systems</h2>
-                    <p>Creating interfaces where machines and human users act cohesively.</p>
+                    <div class="split-header">
+                        <span class="split-category">Symbiotic Systems</span>
+                        <span class="split-number">03</span>
+                    </div>
+                    <h2>Ultimate Vision<span class="word-cursor-active">.</span></h2> <!-- 👈 깜빡임 효과 적용 -->
+                    <p>Creating mechanical interfaces for cohesive human-machine medical recovery.</p>
                 </div>
             </div>
             <div class="split-right">
@@ -604,22 +662,21 @@
             <div class="footer-info">
                 <div>
                     <h4>Affiliation</h4>
-                    <p>Department of Robotics<br>University of Advanced Technology</p>
+                    <p>Biofrontiers<br>University of Colorado Boulder</p>
                 </div>
                 <div>
                     <h4>Location</h4>
-                    <p>123 Innovation Drive, Rm 404<br>Tech City, ST 12345</p>
+                    <p>3415 Colorado Ave, JSCBB<br>Boulder, CO 80303</p>
                 </div>
                 <div>
                     <h4>Contact</h4>
-                    <p>director@casalab.edu<br>+1 (555) 123-4567</p>
+                    <p>doki2412@colorado.edu<br>_?x!</p>
                 </div>
             </div>
         </section>
 
     </div>
 
-    <!-- 탭 뷰 영역 -->
     <div class="tab-view" id="tab-research">
         <div class="tab-container">
             <h2 class="tab-header-title">RESEARCH</h2>
@@ -647,7 +704,6 @@
         <div class="tab-container">
             <h2 class="tab-header-title">PUBLICATION</h2>
             <div class="tab-dummy-content">
-                <!-- Google Scholar 링크 우측 정렬 배치 -->
                 <p style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 20px;">
                     <span>* indicates co-authorship; † indicates corresponding author</span>
                     <a href="https://scholar.google.com/citations?user=Ve0v90oAAAAJ&hl=ko" target="_blank" style="color: var(--text-color); font-weight: 600; text-decoration: underline; letter-spacing: 0.5px;">[Google Scholar]</a>
@@ -700,7 +756,7 @@
                         <span class="journal-info">(<span style="color: #d32f2f; font-weight: 600;">npj Flexible Electronics</span>, 2023)</span>
                     </div>
                     <div class="content-card">
-                        <h3>9. Control of Shape Memory Alloy Actuator via Electrostatic Capacitive Sensor for Meso-scale Mirror Tilting System.</h3>
+                        <h3>9. Control of Shape Memory Alliance Actuator via Electrostatic Capacitive Sensor for Meso-scale Mirror Tilting System.</h3>
                         <p>B. Kim*, D. Lee*, <strong>D. Kim</strong>, S. Han, D. Kang, U. Kim†, J. Koh†</p>
                         <span class="journal-info">(<span style="color: #d32f2f; font-weight: 600;">2023 IEEE ICRA</span>, 2023)</span>
                     </div>
